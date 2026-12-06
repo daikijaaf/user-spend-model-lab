@@ -2,15 +2,16 @@
 
 # TRACEABILITY: user-spend-model-lab
 
-Generated: 2026-12-06 09:36 UTC
+Generated: 2026-12-06 14:03 UTC
 
 | BO | FR | Module | Tests | Status |
 |---|---|---|---|---|
-| BO-1 | FR-01 | data/taxonomy.json | test_taxonomy_shape, test_recurring_contract_wins_priority | covered |
-| BO-1 | FR-02 | spend_lab/classify.py | test_keyword_group_requires_all, test_unclassified_fallback, test_classifier_sees_only_item_and_store | covered |
-| BO-2 | FR-03 | spend_lab/generate_data.py | test_generation_is_deterministic, test_dataset_shape | covered |
-| BO-3 | FR-04 | spend_lab/evaluate.py | test_gold_size_and_determinism, test_evaluation_reports_disagreements | covered |
-| BO-4 | FR-05 | spend_lab/aggregate.py | test_money_shares_sum_to_one, test_time_kinds_kept_separate | covered |
-| BO-4 | FR-06 | spend_lab/workbook.py | test_model_outputs_exist, test_workbook_sheet_set | covered |
-| BO-5 | FR-07 | spend_lab/__main__.py | test_pipeline_reproducible | covered |
-| BO-5 | FR-08 | spend_lab/__main__.py | test_pipeline_reproducible | covered |
+| BO-1 | FR-01 | build_taxonomy.py | test_scale, test_unique_ids, test_every_item_has_a_leaf | covered |
+| BO-1 | FR-02 | build_taxonomy.py | test_attribute_coverage_is_complete | covered |
+| BO-2 | FR-03 | data/anchors.json | test_major_sums, test_mid_rounding_diffs_recorded, test_single_sums | covered |
+| BO-3 | FR-04 | spend_lab/model.py | test_mid_anchor_sums_are_exact, test_single_major_sums_are_exact, test_grand_totals | covered |
+| BO-3 | FR-05 | spend_lab/model.py | test_fields_present_and_sane, test_share_sums_to_100 | covered |
+| BO-4 | FR-06 | spend_lab/verify.py | test_saved_model_matches_recomputation, test_tampered_value_is_detected | covered |
+| BO-5 | FR-07 | spend_lab/explorer.py | test_explorer_page | covered |
+| BO-5 | FR-08 | spend_lab/workbook.py | test_workbook_sheets_and_leaf_rows | covered |
+| BO-5 | FR-09 | spend_lab/classify.py | test_recurring_contract_forms, test_store_name_does_not_steal_the_item, test_annual_insurance_form, test_gift_card_now_has_a_home, test_unknown_item_is_unclassified | covered |

@@ -2,23 +2,20 @@
 
 # BRD: user-spend-model-lab
 
-Generated: 2026-12-06 09:36 UTC
+Generated: 2026-12-06 14:03 UTC
 
 ## Business objectives
 
-- **BO-1**: A taxonomy that classifies any purchase by what was bought (tangible goods, intangible goods, services, experiences, recurring contracts), by where and through which channel it was bought, and that separates the time spent buying from the time spent using.
-- **BO-2**: A reproducible synthetic dataset of monthly purchases for distinct personas, plus a published-statistics skeleton (Japanese household expenditure) kept as sourced reference values, never mixed into the measured results.
-- **BO-3**: Measured classification quality: a gold set, per-axis accuracy, and every disagreement published as a failure list, with the label provenance (generator pre-labels, not human-confirmed) stated wherever the numbers appear.
-- **BO-4**: A monthly model per persona that answers where the money goes (allocation by category and channel) and how the time goes (purchase time vs use time), delivered as CSV, Markdown and an xlsx workbook.
-- **BO-5**: Reproducibility: from a fresh clone, the documented commands regenerate the dataset and every output byte-identically (fixed random seed, deterministic aggregation).
+- **BO-1**: A hierarchy of user purchasing at Explorer-grade precision or better: nature of spend, domain, category, item, and leaf = item x purchase form (1,360+ leaves), every leaf labelled on 39 attribute groups with 100% coverage and provisional cells flagged with reasons.
+- **BO-2**: Measured inputs only: published Family Income and Expenditure Survey 2024 values as anchors at the finest obtainable level (50 mid categories and 10 major categories for two-or-more-person households, 10 major categories for single households), each with its source; nothing unsourced enters the model as a number.
+- **BO-3**: A coefficient model that allocates the anchors to leaves by attribute labels and stated assumption coefficients, giving every leaf seven numeric fields (amounts for both household types, events, per-event amount, purchase minutes, use minutes, share), with hierarchy sums that tie to the anchors at every level.
+- **BO-4**: Explorer-style verification: an independent recomputation of every saved number, reported as N/N with all values matching, plus anchor-total checks at every hierarchy level.
+- **BO-5**: Usable surfaces: a single-file Explorer page (search, attribute filters, hierarchy collapse, leaf comparison, coefficient editing with immediate recomputation), an xlsx workbook, and the retained v1 discipline of a rule classifier evaluated against a gold set.
 
 ## Measured state at generation time
 
-- Taxonomy: 9 axis A categories, 6 axis B categories
-- Dataset: 338 synthetic purchase records (3 personas x 3 months)
-- Gold set: 60 records
-- Gold size: 60
-- Axis A accuracy: 1.0
-- Axis B accuracy: 1.0
-- Both axes accuracy: 1.0 (60/60)
-- Caveat: Gold labels are generator template labels (pre-labels), not human-confirmed. Accuracy is classifier/template consistency.
+- Hierarchy: 1376 leaves, 314 items, 35 categories, 13 domains
+- Attributes: 39 groups, 136 labels, coverage 53664/53664 filled, 12384 provisional
+- Anchors: {'single_major': 10, 'two_or_more_major': 10, 'two_or_more_mid': 50}
+- Verification: 9894/9894
+- Gold evaluation: item 1.0 / leaf 1.0 on 34 examples (author labels)

@@ -2,15 +2,16 @@
 
 # PRD: user-spend-model-lab
 
-Generated: 2026-12-06 09:36 UTC
+Generated: 2026-12-06 14:03 UTC
 
 ## Functional requirements
 
-- **FR-01** (BO-1, module data/taxonomy.json): The taxonomy is defined as data (categories, priorities, keywords, keyword groups, fallbacks) in data/taxonomy.json, with the recurring-contract category at the highest priority on axis A.
-- **FR-02** (BO-1, module spend_lab/classify.py): The classifier applies the taxonomy rules in priority order: single keywords or all-of keyword groups; Japanese keywords match as substrings, ASCII keywords on word boundaries; no match returns the unclassified fallback instead of a guess.
-- **FR-03** (BO-2, module spend_lab/generate_data.py): Synthetic purchase records are generated from persona templates with a fixed seed: three personas, three months, one record per purchase with amount, purchase minutes and use minutes; regeneration is byte-identical.
-- **FR-04** (BO-3, module spend_lab/evaluate.py): A gold set is sampled deterministically from the dataset and the classifier is evaluated against it, reporting accuracy per axis and jointly, plus the full disagreement list.
-- **FR-05** (BO-4, module spend_lab/aggregate.py): Records are aggregated per persona and month into money allocation (axis A and axis B, amounts and shares) and time allocation (purchase minutes kept separate from use minutes).
-- **FR-06** (BO-4, module spend_lab/workbook.py): The monthly model is published as CSV (long format), a Markdown summary and an xlsx workbook with the documented sheet set.
-- **FR-07** (BO-5, module spend_lab/__main__.py): A single CLI runs the whole pipeline (generate, evaluate, model, docs) and each stage separately.
-- **FR-08** (BO-5, module spend_lab/__main__.py): Running the full pipeline twice from the same inputs produces identical model outputs.
+- **FR-01** (BO-1, module build_taxonomy.py): The hierarchy is authored as data (build_taxonomy.py, taxonomy_items.py) and generated into data/hierarchy.json: 2 level-1 nodes, 13 domains, 35 categories, 300+ items, 1,360+ leaves (item x purchase form, only combinations that exist).
+- **FR-02** (BO-1, module build_taxonomy.py): Every leaf carries all 39 attribute groups; values come from a BASE -> profile -> item -> form cascade; cells in assumption-only groups are flagged provisional with a reason; filled coverage is 100%.
+- **FR-03** (BO-2, module data/anchors.json): Anchors live in data/anchors.json with source, period and the published rounding differences between mid-category sums and major-category values recorded as data.
+- **FR-04** (BO-3, module spend_lab/model.py): Money allocation is per mid-category anchor: leaf weight = base weight x channel/decision/necessity/frequency coefficients from the leaf's labels; integer yen by largest remainder, so leaf sums equal each anchor exactly; single-household amounts allocate the single major anchors by the same weights.
+- **FR-05** (BO-3, module spend_lab/model.py): Time is allocated by the same coefficient discipline: events from amount / ticket, purchase minutes and use minutes from labelled coefficients; infrastructure services carry zero use minutes.
+- **FR-06** (BO-4, module spend_lab/verify.py): Verification recomputes every saved leaf field and hierarchy sum through an independent implementation and compares; tampering with a saved value is detected.
+- **FR-07** (BO-5, module spend_lab/explorer.py): The Explorer page is a single static HTML file with the model embedded: hierarchy tree, search, attribute filters, 3-leaf comparison, coefficient panel with browser-side recomputation in the same formulas.
+- **FR-08** (BO-5, module spend_lab/workbook.py): The workbook carries Summary, Anchors (all 70 points), Hierarchy, Leaves (all leaves), Attributes, Coefficients and Verification sheets.
+- **FR-09** (BO-5, module spend_lab/classify.py): The rule classifier maps purchase descriptions to leaves (item match first, then purchase form, recurring/automatic forms at the highest priority) and is evaluated on the gold set; unknown items stay unclassified.

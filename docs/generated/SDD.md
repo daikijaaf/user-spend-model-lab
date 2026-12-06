@@ -2,23 +2,24 @@
 
 # SDD: user-spend-model-lab
 
-Generated: 2026-12-06 09:36 UTC
+Generated: 2026-12-06 14:03 UTC
 
 ## Modules
 
-- **M1** `spend_lab/classify.py`: Rule-based classifier over the taxonomy data.
-- **M2** `spend_lab/generate_data.py`: Synthetic dataset and gold sampling from persona templates.
-- **M3** `spend_lab/aggregate.py`: Monthly aggregation and model table writers (CSV, Markdown).
-- **M4** `spend_lab/evaluate.py`: Gold evaluation and disagreement reporting.
-- **M5** `spend_lab/workbook.py`: xlsx workbook builder (openpyxl).
-- **M6** `spend_lab/__main__.py`: CLI pipeline; also round-trips the workbook through LibreOffice.
-- **M7** `data/taxonomy.json`: The taxonomy itself: categories, rules, priorities.
-- **M8** `data/public_reference.json`: Published statistics skeleton with sources (reference only).
+- **M1** `build_taxonomy.py + taxonomy_items.py`: Hierarchy authoring: attribute groups, profiles, purchase forms, items; generates data/hierarchy.json.
+- **M2** `data/anchors.json`: The only measured inputs: FIES 2024 published anchors with sources and rounding records.
+- **M3** `data/coefficients.json`: Assumption coefficients for money and time allocation, each with a rationale.
+- **M4** `spend_lab/model.py`: Coefficient allocation: anchors -> leaves, hierarchy sums, model summary.
+- **M5** `spend_lab/verify.py`: Independent recomputation and N/N comparison (does not reuse model.py's computation).
+- **M6** `spend_lab/explorer.py`: Single-file Explorer page generation.
+- **M7** `spend_lab/classify.py + spend_lab/evaluate.py`: Rule classifier to leaves and gold evaluation.
+- **M8** `spend_lab/workbook.py`: xlsx workbook builder (openpyxl, LibreOffice round-trip in the CLI).
+- **M9** `spend_lab/__main__.py`: CLI pipeline: model, verify, evaluate, explorer, docs, all.
 
 ## Design decisions
 
-- D1: The taxonomy lives in data, not code, so classification rules can change without code changes; every rule change is recorded in changes.json / changes.md.
-- D2: Recurring contracts outrank every other axis A category, so money that leaves without a monthly decision is visible as its own block.
-- D3: The classifier sees only item and store names. Ground truth exists only in the gold file, so the evaluation cannot leak.
-- D4: Axis C is measurement, not classification: purchase minutes and use minutes are recorded per record and only aggregated.
-- D5: Unclassified is a first-class outcome (A0 / B0). The classifier never guesses.
+- D1: A leaf is an item x a purchase form. Splitting by channel, payment and decision type is what makes the count meaningful: each leaf is a distinct way money actually leaves, with its own attributes and coefficients.
+- D2: Allocation happens per mid-category anchor, not per major category, so the finest published values carry the model; major-category differences are the published rounding, recorded in data/anchors.json.
+- D3: Verification is a second, independent implementation of the same documented formulas. It shares no code with the model, so an implementation error on either side shows up as a mismatch.
+- D4: Assumption-only attribute groups (skew and orientation dimensions with no published counterpart) are filled but flagged provisional with the reason, instead of being left blank or presented as fact.
+- D5: v1's synthetic purchase records are abolished: there is no generated dataset in v2. Numbers are anchor allocations, labelled as estimates wherever they appear.

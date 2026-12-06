@@ -2,22 +2,28 @@
 
 # TSD: user-spend-model-lab
 
-Generated: 2026-12-06 09:36 UTC
+Generated: 2026-12-06 14:03 UTC
 
 ## Tests
 
-- test_taxonomy_shape (FR-01): present
-- test_recurring_contract_wins_priority (FR-01): present
-- test_keyword_group_requires_all (FR-02): present
-- test_unclassified_fallback (FR-02): present
-- test_classifier_sees_only_item_and_store (FR-02): present
-- test_generation_is_deterministic (FR-03): present
-- test_dataset_shape (FR-03): present
-- test_gold_size_and_determinism (FR-04): present
-- test_evaluation_reports_disagreements (FR-04): present
-- test_money_shares_sum_to_one (FR-05): present
-- test_time_kinds_kept_separate (FR-05): present
-- test_model_outputs_exist (FR-06): present
-- test_workbook_sheet_set (FR-06): present
-- test_pipeline_reproducible (FR-07): present
-- test_pipeline_reproducible (FR-08): present
+- test_scale (FR-01): present
+- test_unique_ids (FR-01): present
+- test_every_item_has_a_leaf (FR-01): present
+- test_attribute_coverage_is_complete (FR-02): present
+- test_major_sums (FR-03): present
+- test_mid_rounding_diffs_recorded (FR-03): present
+- test_single_sums (FR-03): present
+- test_mid_anchor_sums_are_exact (FR-04): present
+- test_single_major_sums_are_exact (FR-04): present
+- test_grand_totals (FR-04): present
+- test_fields_present_and_sane (FR-05): present
+- test_share_sums_to_100 (FR-05): present
+- test_saved_model_matches_recomputation (FR-06): present
+- test_tampered_value_is_detected (FR-06): present
+- test_explorer_page (FR-07): present
+- test_workbook_sheets_and_leaf_rows (FR-08): present
+- test_recurring_contract_forms (FR-09): present
+- test_store_name_does_not_steal_the_item (FR-09): present
+- test_annual_insurance_form (FR-09): present
+- test_gift_card_now_has_a_home (FR-09): present
+- test_unknown_item_is_unclassified (FR-09): present
