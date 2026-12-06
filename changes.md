@@ -37,3 +37,44 @@ station counter classified B0. Added the keyword "駅窓口" to the B1
 rule. Agreement: 334/338 -> 337/338. The remaining disagreement (a gift
 card) is deliberately left unclassified: the taxonomy has no category
 for prepaid instruments, and the classifier must not guess.
+
+## 2026-12-06: Classifier rule fixes from the v2 gold evaluation
+
+The first v2 gold evaluation found 3 disagreements in 34 examples. Per
+the project discipline, all three were fixed on the rule/data side and
+the gold was not touched: item matching now prefers the item text over
+the store text (a classroom in a store name no longer steals a tuition
+purchase); annual-payment keywords and insurance were added to the
+contract detection; and the car-insurance item gained its missing
+annual purchase forms. After the fixes: item accuracy 1.000, leaf
+accuracy 1.000 (34/34).
+
+## 2026-12-06: Version 2.0, Explorer method at 10x precision
+
+Rebuilt on the design method of Jeff's Content Taxonomy Explorer, at
+the raised target Jeff set the same day (10x the Explorer's precision
+by default):
+
+- Hierarchy: 2 / 13 / 35 / 314 items / **1,376 leaves** (item x purchase
+  form; only combinations that exist). Explorer baseline: 136 leaves.
+- Attributes: 39 groups, 136 labels, 53,664 of 53,664 cells filled
+  (100%); 12,384 cells (23.1%) in the nine assumption-only groups are
+  flagged provisional with reasons.
+- Anchors: 70 published points (FIES 2024: 50 mid categories + 10 major
+  for two-or-more-person households, 10 major for single households),
+  retrieved from the official summary PDF with sources. Published
+  rounding differences between mid sums and major values (-2..+1 yen)
+  are recorded in data/anchors.json.
+- Verification: **9,894/9,894**, all matched, by an independent
+  recomputation (Explorer baseline: 680 checks). Tamper detection is
+  covered by a test.
+- Passive spend (level 1 S2, not operated by the person) allocates to
+  61,296 yen/month, 20.4% of the total.
+- Kept from v1: the rule classifier + gold discipline (now to leaves),
+  workbook/docs/changes machinery, zero use minutes for infrastructure
+  services. Dropped: the synthetic dataset and generator, the persona
+  aggregation, the 2-axis taxonomy and all v1 model outputs. The v1
+  gift card, previously unclassified, now has an item.
+- Not obtained, stated plainly: item-level FIES amounts (e-Stat annual
+  report) and a time-use anchor (Survey on Time Use); anchors therefore
+  stop at mid-category level and time is coefficient-only.

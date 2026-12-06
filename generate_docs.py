@@ -1,24 +1,12 @@
-"""Auto-generate this project's documentation set.
+"""Auto-generate this project's documentation set (v2).
 
-Generates, in ``docs/generated/``:
+Generates BRD.md, PRD.md, SDD.md, TSD.md and TRACEABILITY.md in
+docs/generated/ from the files actually present in this repository
+(data/hierarchy.json, data/anchors.json, data/coefficients.json and,
+when present, output/verification.json and output/evaluation.json).
+Anything not measured is stated as unmeasured, never invented.
 
-- ``BRD.md``           Business Requirements Document
-- ``PRD.md``           Product Requirements Document
-- ``SDD.md``           Software Design Document
-- ``TSD.md``           Test Specification Document
-- ``TRACEABILITY.md``  BO -> FR -> Module -> Test matrix, with honest gaps
-
-Standard library only. Every number in the generated documents is read
-at generation time from the files actually present in this repository
-(data/taxonomy.json, data/purchases.json, data/gold.json and, when
-present, output/evaluation.json). Anything that has not been measured
-is stated as unmeasured, never invented.
-
-Usage:
-
-    python generate_docs.py
-
-The same generation is available as ``python -m spend_lab docs``.
+Usage: python generate_docs.py  (or: python -m spend_lab docs)
 Do not edit the generated files by hand; edit this generator instead.
 """
 
@@ -36,34 +24,35 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 DOCS_DIR = PROJECT_ROOT / "docs" / "generated"
 
 BUSINESS_OBJECTIVES = [
-    ("BO-1", "A taxonomy that classifies any purchase by what was bought (tangible goods, intangible goods, services, experiences, recurring contracts), by where and through which channel it was bought, and that separates the time spent buying from the time spent using."),
-    ("BO-2", "A reproducible synthetic dataset of monthly purchases for distinct personas, plus a published-statistics skeleton (Japanese household expenditure) kept as sourced reference values, never mixed into the measured results."),
-    ("BO-3", "Measured classification quality: a gold set, per-axis accuracy, and every disagreement published as a failure list, with the label provenance (generator pre-labels, not human-confirmed) stated wherever the numbers appear."),
-    ("BO-4", "A monthly model per persona that answers where the money goes (allocation by category and channel) and how the time goes (purchase time vs use time), delivered as CSV, Markdown and an xlsx workbook."),
-    ("BO-5", "Reproducibility: from a fresh clone, the documented commands regenerate the dataset and every output byte-identically (fixed random seed, deterministic aggregation)."),
+    ("BO-1", "A hierarchy of user purchasing at Explorer-grade precision or better: nature of spend, domain, category, item, and leaf = item x purchase form (1,360+ leaves), every leaf labelled on 39 attribute groups with 100% coverage and provisional cells flagged with reasons."),
+    ("BO-2", "Measured inputs only: published Family Income and Expenditure Survey 2024 values as anchors at the finest obtainable level (50 mid categories and 10 major categories for two-or-more-person households, 10 major categories for single households), each with its source; nothing unsourced enters the model as a number."),
+    ("BO-3", "A coefficient model that allocates the anchors to leaves by attribute labels and stated assumption coefficients, giving every leaf seven numeric fields (amounts for both household types, events, per-event amount, purchase minutes, use minutes, share), with hierarchy sums that tie to the anchors at every level."),
+    ("BO-4", "Explorer-style verification: an independent recomputation of every saved number, reported as N/N with all values matching, plus anchor-total checks at every hierarchy level."),
+    ("BO-5", "Usable surfaces: a single-file Explorer page (search, attribute filters, hierarchy collapse, leaf comparison, coefficient editing with immediate recomputation), an xlsx workbook, and the retained v1 discipline of a rule classifier evaluated against a gold set."),
 ]
 
-# id, statement, business objective, module (real path), [test names]
 FUNCTIONAL_REQUIREMENTS = [
-    ("FR-01", "The taxonomy is defined as data (categories, priorities, keywords, keyword groups, fallbacks) in data/taxonomy.json, with the recurring-contract category at the highest priority on axis A.", "BO-1", "data/taxonomy.json", ["test_taxonomy_shape", "test_recurring_contract_wins_priority"]),
-    ("FR-02", "The classifier applies the taxonomy rules in priority order: single keywords or all-of keyword groups; Japanese keywords match as substrings, ASCII keywords on word boundaries; no match returns the unclassified fallback instead of a guess.", "BO-1", "spend_lab/classify.py", ["test_keyword_group_requires_all", "test_unclassified_fallback", "test_classifier_sees_only_item_and_store"]),
-    ("FR-03", "Synthetic purchase records are generated from persona templates with a fixed seed: three personas, three months, one record per purchase with amount, purchase minutes and use minutes; regeneration is byte-identical.", "BO-2", "spend_lab/generate_data.py", ["test_generation_is_deterministic", "test_dataset_shape"]),
-    ("FR-04", "A gold set is sampled deterministically from the dataset and the classifier is evaluated against it, reporting accuracy per axis and jointly, plus the full disagreement list.", "BO-3", "spend_lab/evaluate.py", ["test_gold_size_and_determinism", "test_evaluation_reports_disagreements"]),
-    ("FR-05", "Records are aggregated per persona and month into money allocation (axis A and axis B, amounts and shares) and time allocation (purchase minutes kept separate from use minutes).", "BO-4", "spend_lab/aggregate.py", ["test_money_shares_sum_to_one", "test_time_kinds_kept_separate"]),
-    ("FR-06", "The monthly model is published as CSV (long format), a Markdown summary and an xlsx workbook with the documented sheet set.", "BO-4", "spend_lab/workbook.py", ["test_model_outputs_exist", "test_workbook_sheet_set"]),
-    ("FR-07", "A single CLI runs the whole pipeline (generate, evaluate, model, docs) and each stage separately.", "BO-5", "spend_lab/__main__.py", ["test_pipeline_reproducible"]),
-    ("FR-08", "Running the full pipeline twice from the same inputs produces identical model outputs.", "BO-5", "spend_lab/__main__.py", ["test_pipeline_reproducible"]),
+    ("FR-01", "The hierarchy is authored as data (build_taxonomy.py, taxonomy_items.py) and generated into data/hierarchy.json: 2 level-1 nodes, 13 domains, 35 categories, 300+ items, 1,360+ leaves (item x purchase form, only combinations that exist).", "BO-1", "build_taxonomy.py", ["test_scale", "test_unique_ids", "test_every_item_has_a_leaf"]),
+    ("FR-02", "Every leaf carries all 39 attribute groups; values come from a BASE -> profile -> item -> form cascade; cells in assumption-only groups are flagged provisional with a reason; filled coverage is 100%.", "BO-1", "build_taxonomy.py", ["test_attribute_coverage_is_complete"]),
+    ("FR-03", "Anchors live in data/anchors.json with source, period and the published rounding differences between mid-category sums and major-category values recorded as data.", "BO-2", "data/anchors.json", ["test_major_sums", "test_mid_rounding_diffs_recorded", "test_single_sums"]),
+    ("FR-04", "Money allocation is per mid-category anchor: leaf weight = base weight x channel/decision/necessity/frequency coefficients from the leaf's labels; integer yen by largest remainder, so leaf sums equal each anchor exactly; single-household amounts allocate the single major anchors by the same weights.", "BO-3", "spend_lab/model.py", ["test_mid_anchor_sums_are_exact", "test_single_major_sums_are_exact", "test_grand_totals"]),
+    ("FR-05", "Time is allocated by the same coefficient discipline: events from amount / ticket, purchase minutes and use minutes from labelled coefficients; infrastructure services carry zero use minutes.", "BO-3", "spend_lab/model.py", ["test_fields_present_and_sane", "test_share_sums_to_100"]),
+    ("FR-06", "Verification recomputes every saved leaf field and hierarchy sum through an independent implementation and compares; tampering with a saved value is detected.", "BO-4", "spend_lab/verify.py", ["test_saved_model_matches_recomputation", "test_tampered_value_is_detected"]),
+    ("FR-07", "The Explorer page is a single static HTML file with the model embedded: hierarchy tree, search, attribute filters, 3-leaf comparison, coefficient panel with browser-side recomputation in the same formulas.", "BO-5", "spend_lab/explorer.py", ["test_explorer_page"]),
+    ("FR-08", "The workbook carries Summary, Anchors (all 70 points), Hierarchy, Leaves (all leaves), Attributes, Coefficients and Verification sheets.", "BO-5", "spend_lab/workbook.py", ["test_workbook_sheets_and_leaf_rows"]),
+    ("FR-09", "The rule classifier maps purchase descriptions to leaves (item match first, then purchase form, recurring/automatic forms at the highest priority) and is evaluated on the gold set; unknown items stay unclassified.", "BO-5", "spend_lab/classify.py", ["test_recurring_contract_forms", "test_store_name_does_not_steal_the_item", "test_annual_insurance_form", "test_gift_card_now_has_a_home", "test_unknown_item_is_unclassified"]),
 ]
 
 MODULES = [
-    ("M1", "spend_lab/classify.py", "Rule-based classifier over the taxonomy data."),
-    ("M2", "spend_lab/generate_data.py", "Synthetic dataset and gold sampling from persona templates."),
-    ("M3", "spend_lab/aggregate.py", "Monthly aggregation and model table writers (CSV, Markdown)."),
-    ("M4", "spend_lab/evaluate.py", "Gold evaluation and disagreement reporting."),
-    ("M5", "spend_lab/workbook.py", "xlsx workbook builder (openpyxl)."),
-    ("M6", "spend_lab/__main__.py", "CLI pipeline; also round-trips the workbook through LibreOffice."),
-    ("M7", "data/taxonomy.json", "The taxonomy itself: categories, rules, priorities."),
-    ("M8", "data/public_reference.json", "Published statistics skeleton with sources (reference only)."),
+    ("M1", "build_taxonomy.py + taxonomy_items.py", "Hierarchy authoring: attribute groups, profiles, purchase forms, items; generates data/hierarchy.json."),
+    ("M2", "data/anchors.json", "The only measured inputs: FIES 2024 published anchors with sources and rounding records."),
+    ("M3", "data/coefficients.json", "Assumption coefficients for money and time allocation, each with a rationale."),
+    ("M4", "spend_lab/model.py", "Coefficient allocation: anchors -> leaves, hierarchy sums, model summary."),
+    ("M5", "spend_lab/verify.py", "Independent recomputation and N/N comparison (does not reuse model.py's computation)."),
+    ("M6", "spend_lab/explorer.py", "Single-file Explorer page generation."),
+    ("M7", "spend_lab/classify.py + spend_lab/evaluate.py", "Rule classifier to leaves and gold evaluation."),
+    ("M8", "spend_lab/workbook.py", "xlsx workbook builder (openpyxl, LibreOffice round-trip in the CLI)."),
+    ("M9", "spend_lab/__main__.py", "CLI pipeline: model, verify, evaluate, explorer, docs, all."),
 ]
 
 
@@ -82,31 +71,17 @@ def _test_names():
 
 
 def _facts():
-    taxonomy = _load_json(PROJECT_ROOT / "data" / "taxonomy.json") or {}
-    purchases = _load_json(PROJECT_ROOT / "data" / "purchases.json") or {}
-    gold = _load_json(PROJECT_ROOT / "data" / "gold.json") or {}
+    hierarchy = _load_json(PROJECT_ROOT / "data" / "hierarchy.json") or {}
+    anchors = _load_json(PROJECT_ROOT / "data" / "anchors.json") or {}
+    verification = _load_json(PROJECT_ROOT / "output" / "verification.json")
     evaluation = _load_json(PROJECT_ROOT / "output" / "evaluation.json")
     return {
-        "axis_a_categories": len(taxonomy.get("axis_a_categories", [])),
-        "axis_b_categories": len(taxonomy.get("axis_b_categories", [])),
-        "records": len(purchases.get("records", [])),
-        "gold": len(gold.get("gold", [])),
+        "counts": hierarchy.get("counts", {}),
+        "anchor_points": anchors.get("anchor_points", {}),
+        "verification": verification,
         "evaluation": evaluation,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
-
-
-def _evaluation_lines(facts):
-    ev = facts["evaluation"]
-    if not ev:
-        return ["- Gold evaluation: not measured yet (run `python -m spend_lab evaluate`)."]
-    return [
-        f"- Gold size: {ev['gold_size']}",
-        f"- Axis A accuracy: {ev['axis_a_accuracy']}",
-        f"- Axis B accuracy: {ev['axis_b_accuracy']}",
-        f"- Both axes accuracy: {ev['both_accuracy']} ({ev['both_correct']}/{ev['gold_size']})",
-        f"- Caveat: {ev['label_caveat']}",
-    ]
 
 
 def generate():
@@ -114,14 +89,20 @@ def generate():
     tests = _test_names()
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     written = []
+    c = facts["counts"]
+    ver = facts["verification"]
+    ev = facts["evaluation"]
 
     brd = [HEADER, "# BRD: user-spend-model-lab", "", f"Generated: {facts['generated_at']}", "", "## Business objectives", ""]
     for bo_id, text in BUSINESS_OBJECTIVES:
         brd.append(f"- **{bo_id}**: {text}")
     brd += ["", "## Measured state at generation time", "",
-            f"- Taxonomy: {facts['axis_a_categories']} axis A categories, {facts['axis_b_categories']} axis B categories",
-            f"- Dataset: {facts['records']} synthetic purchase records (3 personas x 3 months)",
-            f"- Gold set: {facts['gold']} records"] + _evaluation_lines(facts) + [""]
+            f"- Hierarchy: {c.get('leaves')} leaves, {c.get('items')} items, {c.get('categories')} categories, {c.get('domains')} domains",
+            f"- Attributes: {c.get('attribute_groups')} groups, {c.get('attribute_labels')} labels, coverage {c.get('attribute_cells_filled')}/{c.get('attribute_cells')} filled, {c.get('attribute_cells_provisional')} provisional",
+            f"- Anchors: {facts['anchor_points']}",
+            f"- Verification: {ver['display'] if ver else 'not run'}",
+            f"- Gold evaluation: {('item ' + str(ev['item_accuracy']) + ' / leaf ' + str(ev['leaf_accuracy']) + ' on ' + str(ev['gold_size']) + ' examples (author labels)') if ev else 'not run'}",
+            ""]
     (DOCS_DIR / "BRD.md").write_text("\n".join(brd), encoding="utf-8")
     written.append("BRD.md")
 
@@ -136,11 +117,11 @@ def generate():
     for m_id, path, text in MODULES:
         sdd.append(f"- **{m_id}** `{path}`: {text}")
     sdd += ["", "## Design decisions", "",
-            "- D1: The taxonomy lives in data, not code, so classification rules can change without code changes; every rule change is recorded in changes.json / changes.md.",
-            "- D2: Recurring contracts outrank every other axis A category, so money that leaves without a monthly decision is visible as its own block.",
-            "- D3: The classifier sees only item and store names. Ground truth exists only in the gold file, so the evaluation cannot leak.",
-            "- D4: Axis C is measurement, not classification: purchase minutes and use minutes are recorded per record and only aggregated.",
-            "- D5: Unclassified is a first-class outcome (A0 / B0). The classifier never guesses.",
+            "- D1: A leaf is an item x a purchase form. Splitting by channel, payment and decision type is what makes the count meaningful: each leaf is a distinct way money actually leaves, with its own attributes and coefficients.",
+            "- D2: Allocation happens per mid-category anchor, not per major category, so the finest published values carry the model; major-category differences are the published rounding, recorded in data/anchors.json.",
+            "- D3: Verification is a second, independent implementation of the same documented formulas. It shares no code with the model, so an implementation error on either side shows up as a mismatch.",
+            "- D4: Assumption-only attribute groups (skew and orientation dimensions with no published counterpart) are filled but flagged provisional with the reason, instead of being left blank or presented as fact.",
+            "- D5: v1's synthetic purchase records are abolished: there is no generated dataset in v2. Numbers are anchor allocations, labelled as estimates wherever they appear.",
             ""]
     (DOCS_DIR / "SDD.md").write_text("\n".join(sdd), encoding="utf-8")
     written.append("SDD.md")

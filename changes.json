@@ -1,1 +1,104 @@
-{"changes":[{"change":"Initial build of user-spend-model-lab (version 1.0): taxonomy, synthetic dataset, rule-based classifier, gold evaluation, monthly model and workbook, all built from scratch in one pass.","date":"2026-12-06","measured":{"classification_processing_ms_per_record":0.023,"dataset_records":338,"full_dataset_agreement_both_axes":"337/338 = 0.9970","gold_accuracy":{"axis_a":1.0,"axis_b":1.0,"both":1.0},"gold_size":60,"monthly_amount_yen_per_persona":{"P1_single_20s":190874,"P2_family_with_children":292515,"P3_couple_60s":141271},"taxonomy_categories":{"axis_a":9,"axis_b":6},"tests":"16 passed (python -m unittest discover -s tests)"},"record":"Built new. The taxonomy (data/taxonomy.json, docs/TAXONOMY.md) classifies purchases on axis A (what was bought: 8 categories plus unclassified, recurring contracts at the highest priority), axis B (where/through which channel: 5 categories plus unclassified) and axis C (time: purchase minutes kept separate from use minutes, aggregated not classified). The dataset is synthetic (3 personas x 3 months, fixed seed 20261206) and is labelled as synthetic in the README and in the data files themselves. The statistical skeleton in data/public_reference.json uses published values from the Statistics Bureau of Japan, Family Income and Expenditure Survey 2024 annual averages (households of two or more: total 300,243 yen/month and the ten major categories; single-person households: total 169,547 yen/month), each with its source; the single-person category breakdown could not be obtained as published values and is recorded as an estimate allocated by the two-or-more composition, marked as such. Gold labels are generator template labels (pre-labels), not human-confirmed; this caveat is recorded in data/LABELING.md, the README and output/evaluation.json."},{"change":"Classifier rule fix found by the first gold evaluation: e-book store purchases were classified B0 (unclassified channel) because no axis B rule matched the store name '電子書籍ストア(ブラウザ)'. Added the keyword 'ブラウザ' to the B2 (EC/browser) rule in data/taxonomy.json.","date":"2026-12-06","measured":{"after":{"gold_axis_b_accuracy":1.0},"before":{"gold_axis_b_accuracy":0.9333}},"record":"Evaluation-side rules were not changed; this is a classifier rule addition under the existing taxonomy definition (browser EC). Recorded here per the change discipline before re-evaluation."},{"change":"Classifier rule fix found by the full-dataset agreement check: commuter passes bought at a station counter were classified B0 because no axis B rule matched the store name '駅窓口'. Added the keyword '駅窓口' to the B1 (physical store) rule in data/taxonomy.json. The one remaining disagreement, a gift card purchase, was deliberately left unclassified (A0): the taxonomy has no category for prepaid instruments, and the classifier must not guess.","date":"2026-12-06","measured":{"after":{"full_dataset_agreement_both_axes":"337/338 = 0.9970"},"before":{"full_dataset_agreement_both_axes":"334/338 = 0.9882"}},"record":"Same discipline as the previous entry: rule additions only, gold and scoring code untouched."}]}
+{
+ "changes": [
+  {
+   "change": "Initial build of user-spend-model-lab (version 1.0): taxonomy, synthetic dataset, rule-based classifier, gold evaluation, monthly model and workbook, all built from scratch in one pass.",
+   "date": "2026-12-06",
+   "measured": {
+    "classification_processing_ms_per_record": 0.023,
+    "dataset_records": 338,
+    "full_dataset_agreement_both_axes": "337/338 = 0.9970",
+    "gold_accuracy": {
+     "axis_a": 1.0,
+     "axis_b": 1.0,
+     "both": 1.0
+    },
+    "gold_size": 60,
+    "monthly_amount_yen_per_persona": {
+     "P1_single_20s": 190874,
+     "P2_family_with_children": 292515,
+     "P3_couple_60s": 141271
+    },
+    "taxonomy_categories": {
+     "axis_a": 9,
+     "axis_b": 6
+    },
+    "tests": "16 passed (python -m unittest discover -s tests)"
+   },
+   "record": "Built new. The taxonomy (data/taxonomy.json, docs/TAXONOMY.md) classifies purchases on axis A (what was bought: 8 categories plus unclassified, recurring contracts at the highest priority), axis B (where/through which channel: 5 categories plus unclassified) and axis C (time: purchase minutes kept separate from use minutes, aggregated not classified). The dataset is synthetic (3 personas x 3 months, fixed seed 20261206) and is labelled as synthetic in the README and in the data files themselves. The statistical skeleton in data/public_reference.json uses published values from the Statistics Bureau of Japan, Family Income and Expenditure Survey 2024 annual averages (households of two or more: total 300,243 yen/month and the ten major categories; single-person households: total 169,547 yen/month), each with its source; the single-person category breakdown could not be obtained as published values and is recorded as an estimate allocated by the two-or-more composition, marked as such. Gold labels are generator template labels (pre-labels), not human-confirmed; this caveat is recorded in data/LABELING.md, the README and output/evaluation.json."
+  },
+  {
+   "change": "Classifier rule fix found by the first gold evaluation: e-book store purchases were classified B0 (unclassified channel) because no axis B rule matched the store name '電子書籍ストア(ブラウザ)'. Added the keyword 'ブラウザ' to the B2 (EC/browser) rule in data/taxonomy.json.",
+   "date": "2026-12-06",
+   "measured": {
+    "after": {
+     "gold_axis_b_accuracy": 1.0
+    },
+    "before": {
+     "gold_axis_b_accuracy": 0.9333
+    }
+   },
+   "record": "Evaluation-side rules were not changed; this is a classifier rule addition under the existing taxonomy definition (browser EC). Recorded here per the change discipline before re-evaluation."
+  },
+  {
+   "change": "Classifier rule fix found by the full-dataset agreement check: commuter passes bought at a station counter were classified B0 because no axis B rule matched the store name '駅窓口'. Added the keyword '駅窓口' to the B1 (physical store) rule in data/taxonomy.json. The one remaining disagreement, a gift card purchase, was deliberately left unclassified (A0): the taxonomy has no category for prepaid instruments, and the classifier must not guess.",
+   "date": "2026-12-06",
+   "measured": {
+    "after": {
+     "full_dataset_agreement_both_axes": "337/338 = 0.9970"
+    },
+    "before": {
+     "full_dataset_agreement_both_axes": "334/338 = 0.9882"
+    }
+   },
+   "record": "Same discipline as the previous entry: rule additions only, gold and scoring code untouched."
+  },
+  {
+   "change": "Classifier rule fixes found by the v2 gold evaluation (3 disagreements, all fixed on the rule/data side; gold untouched).",
+   "date": "2026-12-06",
+   "measured": {
+    "after": {
+     "gold_item_accuracy": 1.0,
+     "gold_leaf_accuracy": 1.0
+    },
+    "before": {
+     "gold_item_accuracy": 0.9706,
+     "gold_leaf_accuracy": 0.9412
+    }
+   },
+   "record": "Fixes: (1) item matching now tries the item text before the combined item+store text, so a store name containing another item's name (英会話教室) no longer steals the purchase (子ども英会話月謝); (2) annual-payment keywords (年払い, 年額) and 保険 were added to the automatic/contract detection, so annual insurance payments reach the auto_year form; (3) the car-insurance item in taxonomy_items.py was missing its annual purchase forms (auto_year, bank_year) and they were added, after which the hierarchy was regenerated (1,374 -> 1,376 leaves) and the model, verification (9,894/9,894) and evaluation were re-run."
+  },
+  {
+   "change": "Version 2.0: rebuilt with the same design method as Jeff's Content Taxonomy Explorer, then raised to the '10x Explorer precision' target set by Jeff on 2026-12-06.",
+   "date": "2026-12-06",
+   "measured": {
+    "anchor_points": 70,
+    "attribute_cells": 53664,
+    "attribute_cells_filled": 53664,
+    "attribute_cells_provisional": 12384,
+    "attribute_groups": 39,
+    "attribute_labels": 136,
+    "explorer_baseline_comparison": {
+     "leaves": "1376 vs 136 = 10.1x",
+     "verification_checks": "9894 vs 680 = 14.6x"
+    },
+    "gold": {
+     "item_accuracy": 1.0,
+     "leaf_accuracy": 1.0,
+     "size": 34
+    },
+    "hierarchy": {
+     "categories": 35,
+     "domains": 13,
+     "items": 314,
+     "leaves": 1376,
+     "level1": 2
+    },
+    "numeric_fields_per_leaf": 7,
+    "passive_spend_share_s2": "61,296 yen/month = 20.4% of the two-or-more-person total",
+    "tests": "24 passed (python -m unittest discover -s tests)",
+    "verification": "9894/9894 (all matched)"
+   },
+   "record": "What changed and why. (1) Design: v1 classified 338 synthetic purchase records on two axes (9x6). Jeff's judgement was that its precision was far below his existing Content Taxonomy Explorer, whose numbers come from measured anchors allocated by stated coefficients, with a recomputation check displayed as N/N. v2 adopts that method wholesale: a 5-level hierarchy (nature of spend -> domain -> category -> item -> leaf = item x purchase form), 39 attribute groups on every leaf (the v1 axes survive as attribute groups), and allocation by coefficients. (2) Leaves: the item skeleton follows the FIES item classification; leaves split items by purchase forms that actually exist (channel x payment x decision combinations), reaching 1,376 leaves against the 1,360 target (10x the Explorer's 136). No meaningless padding: non-existent combinations (e.g. impulse-bought rent) are not generated. (3) Anchors: the only measured inputs are published FIES 2024 values in data/anchors.json: 50 mid categories + 10 major categories for two-or-more-person households and 10 major categories for single households (70 points), fetched from the official summary PDF on 2026-12-06. Mid-category sums differ from the published major values by -2..+1 yen per category (published rounding); the differences are recorded in the anchors file and the model treats mid categories as authoritative. Single-household mid categories are not published in the summary, so the single model allocates major anchors by the same leaf weights; single-household education is 9 yen/month in the source and its leaves are effectively zero, as published. Item-level FIES amounts (annual report via e-Stat) exist but could not be retrieved mechanically with sources in this pass, so anchors stop at mid-category level; this is recorded in the anchors file and the README. No time-use anchor (Survey on Time Use) could be confirmed with sources, so time remains coefficient-only and is labelled as such. (4) Verification: spend_lab/verify.py is an independent implementation of the documented formulas and compares every saved leaf field (7 x 1,376), hierarchy sums at four levels for both household types, and anchor totals; result 9,894/9,894, all matched (Explorer baseline 680). A tamper test proves a changed saved value is detected. (5) Kept from v1: the rule-based classifier and gold evaluation discipline (now classifying to leaves; gold is 34 author-labelled examples, not third-party confirmed, stated in data/LABELING.md), the workbook/docs/changes machinery, and the rule that infrastructure services carry zero use minutes. Dropped from v1: the synthetic dataset and its generator (data/purchases.json, spend_lab/generate_data.py), the persona aggregation (spend_lab/aggregate.py), the 2-axis taxonomy (data/taxonomy.json) and the persona model outputs; v1 numbers no longer appear as current values anywhere (history stays in this file). The gift card, unclassified in v1, has a home as an item under miscellaneous expenses. (6) Surfaces: site/explorer.html is a single static file in the showcase style with hierarchy collapse, search, attribute filters, 3-leaf comparison and a coefficient panel that recomputes in the browser; the workbook was rebuilt for the new model (7 sheets) and passed through LibreOffice. API cost: none."
+  }
+ ]
+}
