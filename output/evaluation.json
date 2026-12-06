@@ -1,0 +1,11 @@
+{
+ "axis_a_accuracy": 1.0,
+ "axis_a_correct": 60,
+ "axis_b_accuracy": 1.0,
+ "axis_b_correct": 60,
+ "both_accuracy": 1.0,
+ "both_correct": 60,
+ "disagreements": [],
+ "gold_size": 60,
+ "label_caveat": "Gold labels are generator template labels (pre-labels), not human-confirmed. Accuracy is classifier/template consistency."
+}
