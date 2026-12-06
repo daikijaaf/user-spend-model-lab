@@ -1,78 +1,112 @@
-"""Build the xlsx workbook for the monthly spend model.
+"""Build the xlsx workbook for the v2 spend model.
 
 Uses openpyxl. Per the workspace rule for xlsx deliverables, the CLI
-passes the produced file through LibreOffice headless conversion before
-it is treated as final, so Excel for the web can open and save it.
+passes the produced file through LibreOffice headless conversion
+before it is treated as final, so Excel for the web can open and save
+it, and formula cells carry cached values (the sheets here are values
+only, written from the computed model).
 
-Sheets (also listed in the README):
-  Summary            per-persona monthly totals (money and time)
-  Money_By_Category  monthly-average money allocation by axis A
-  Time_By_Category   monthly-average purchase/use minutes by axis A
-  Channel_Share      monthly-average money allocation by axis B
-  Records_Classified every classified record
-  Evaluation         gold evaluation results and disagreements
-  Public_Reference   the published statistics skeleton (with sources)
+Sheets:
+  Summary       counts, totals, verification result, Explorer comparison
+  Anchors       every anchor point with its published value and source
+  Hierarchy     hierarchy node sums (level1 / domain / category / anchor)
+  Leaves        every leaf with its 7 numeric fields and key attributes
+  Attributes    per attribute group and label: leaf counts and amounts
+  Coefficients  every coefficient with its assumption flag and rationale
+  Verification  recomputation check counts and any mismatches
 """
-
-import json
-from pathlib import Path
 
 from openpyxl import Workbook
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+KEY_ATTRIBUTE_GROUPS = ["channel", "payment", "decision", "necessity", "frequency", "business_view", "tangibility"]
 
 
-def build(records, summary, evaluation, taxonomy, public_reference, out_path):
-    names_a = {c["id"]: c["name"] for c in taxonomy["axis_a_categories"]}
-    names_b = {c["id"]: c["name"] for c in taxonomy["axis_b_categories"]}
-    labels = {r["persona"]: r["persona_label"] for r in records}
+def build(model, hierarchy, anchors, coefficients, verification, evaluation, out_path):
+    leaves = {leaf["id"]: leaf for leaf in hierarchy["leaves"]}
+    counts = hierarchy["counts"]
     wb = Workbook()
 
     ws = wb.active
     ws.title = "Summary"
-    ws.append(["persona", "persona_label", "months", "records_per_month", "amount_yen_per_month", "purchase_minutes_per_month", "use_minutes_per_month"])
-    for persona in sorted(summary):
-        cell = summary[persona]
-        ws.append([persona, labels.get(persona, ""), ",".join(cell["months"]), cell["total"]["count_per_month"], cell["total"]["amount_yen_per_month"], cell["total"]["purchase_minutes_per_month"], cell["total"]["use_minutes_per_month"]])
+    ws.append(["user-spend-model-lab v2"])
+    ws.append(["note", "推計モデル。実測入力は家計調査2024の公表値(アンカー)のみ。"])
+    ws.append(["leaves", counts["leaves"]])
+    ws.append(["items", counts["items"]])
+    ws.append(["categories", counts["categories"]])
+    ws.append(["domains", counts["domains"]])
+    ws.append(["attribute_groups", counts["attribute_groups"]])
+    ws.append(["attribute_labels", counts["attribute_labels"]])
+    ws.append(["attribute_cells_filled", f"{counts['attribute_cells_filled']}/{counts['attribute_cells']}"])
+    ws.append(["attribute_cells_provisional", counts["attribute_cells_provisional"]])
+    ws.append(["total_2plus_yen", model["totals"]["amount_2plus_yen"]])
+    ws.append(["published_total_2plus_yen", model["totals"]["published_total_2plus_yen"]])
+    ws.append(["total_single_yen", model["totals"]["amount_single_yen"]])
+    ws.append(["published_total_single_yen", model["totals"]["published_total_single_yen"]])
+    ws.append(["verification", verification["display"] if verification else "not run"])
+    ws.append(["gold_leaf_accuracy", evaluation["leaf_accuracy"] if evaluation else "not run"])
+    ws.append(["gold_item_accuracy", evaluation["item_accuracy"] if evaluation else "not run"])
 
-    ws = wb.create_sheet("Money_By_Category")
-    ws.append(["persona", "axis_a", "category_name", "records_per_month", "amount_yen_per_month", "amount_share_pct"])
-    for persona in sorted(summary):
-        for category, bucket in sorted(summary[persona]["by_axis_a"].items(), key=lambda kv: -kv[1]["amount_yen_per_month"]):
-            ws.append([persona, category, names_a.get(category, ""), bucket["count_per_month"], bucket["amount_yen_per_month"], round(bucket["amount_share"] * 100, 1)])
+    ws = wb.create_sheet("Anchors")
+    ws.append(["household", "level", "category", "amount_yen", "source"])
+    src = anchors["source"]
+    for major, value in anchors["two_or_more"]["values_yen"].items():
+        ws.append(["二人以上世帯", "大費目", major, value, src])
+    for major, subs in anchors["two_or_more"]["mid_categories_yen"].items():
+        for mid, value in subs.items():
+            ws.append(["二人以上世帯", "中分類", mid, value, src])
+    for major, value in anchors["single"]["values_yen"].items():
+        ws.append(["単身世帯", "大費目", major, value, src])
 
-    ws = wb.create_sheet("Time_By_Category")
-    ws.append(["persona", "axis_a", "category_name", "purchase_minutes_per_month", "use_minutes_per_month"])
-    for persona in sorted(summary):
-        for category, bucket in sorted(summary[persona]["by_axis_a"].items()):
-            ws.append([persona, category, names_a.get(category, ""), bucket["purchase_minutes_per_month"], bucket["use_minutes_per_month"]])
+    ws = wb.create_sheet("Hierarchy")
+    ws.append(["node", "kind", "name", "leaves", "amount_2plus_yen", "amount_single_yen"])
+    for key, node in model["hierarchy_sums"].items():
+        ws.append([key, node["kind"], node["name"], node["leaves"], node["amount_2plus_yen"], node["amount_single_yen"]])
 
-    ws = wb.create_sheet("Channel_Share")
-    ws.append(["persona", "axis_b", "channel_name", "records_per_month", "amount_yen_per_month", "amount_share_pct"])
-    for persona in sorted(summary):
-        for category, bucket in sorted(summary[persona]["by_axis_b"].items(), key=lambda kv: -kv[1]["amount_yen_per_month"]):
-            ws.append([persona, category, names_b.get(category, ""), bucket["count_per_month"], bucket["amount_yen_per_month"], round(bucket["amount_share"] * 100, 1)])
+    ws = wb.create_sheet("Leaves")
+    ws.append(["leaf_id", "name", "item", "category", "domain", "level1", "anchor_mid"] + model["fields"] + KEY_ATTRIBUTE_GROUPS)
+    for leaf in hierarchy["leaves"]:
+        values = model["leaves"][leaf["id"]]
+        row = [leaf["id"], leaf["name"], leaf["item_name"], leaf["category"], leaf["domain"], leaf["level1"], leaf["anchor_mid"]]
+        row += [values[f] for f in model["fields"]]
+        row += [leaf["attributes"][g]["value"] for g in KEY_ATTRIBUTE_GROUPS]
+        ws.append(row)
 
-    ws = wb.create_sheet("Records_Classified")
-    ws.append(["id", "date", "persona", "item", "store", "amount_yen", "purchase_minutes", "use_minutes", "axis_a", "axis_b"])
-    for record in records:
-        ws.append([record["id"], record["date"], record["persona"], record["item"], record["store"], record["amount_yen"], record["purchase_minutes"], record["use_minutes"], record.get("axis_a", ""), record.get("axis_b", "")])
+    ws = wb.create_sheet("Attributes")
+    ws.append(["group", "group_name", "label", "provisional", "leaves", "amount_2plus_yen"])
+    group_names = {g["id"]: g["name"] for g in hierarchy["attribute_groups"]}
+    provisional = {g["id"]: bool(g["provisional_reason"]) for g in hierarchy["attribute_groups"]}
+    agg = {}
+    for leaf in hierarchy["leaves"]:
+        amount = model["leaves"][leaf["id"]]["amount_2plus_yen"]
+        for gid, attr in leaf["attributes"].items():
+            cell = agg.setdefault((gid, attr["value"]), [0, 0])
+            cell[0] += 1
+            cell[1] += amount
+    for (gid, label), (n, amount) in sorted(agg.items()):
+        ws.append([gid, group_names[gid], label, provisional[gid], n, amount])
 
-    ws = wb.create_sheet("Evaluation")
+    ws = wb.create_sheet("Coefficients")
+    ws.append(["section", "label", "value", "assumption", "rationale"])
+    for section in ("money_allocation", "time_model"):
+        for key, table in coefficients[section].items():
+            if isinstance(table, dict) and table and all(isinstance(v, dict) and "value" in v for v in table.values()):
+                for label, entry in table.items():
+                    ws.append([f"{section}.{key}", label, entry["value"], entry.get("assumption", ""), entry.get("rationale", "")])
+
+    ws = wb.create_sheet("Verification")
     ws.append(["metric", "value"])
-    for key in ("gold_size", "axis_a_correct", "axis_b_correct", "both_correct", "axis_a_accuracy", "axis_b_accuracy", "both_accuracy", "label_caveat"):
-        ws.append([key, evaluation.get(key, "")])
-    ws.append([])
-    ws.append(["disagreements", "record_id", "item", "gold_a", "gold_b", "predicted_a", "predicted_b"])
-    for d in evaluation.get("disagreements", []):
-        ws.append(["", d["record_id"], d["item"], d["gold"]["axis_a"], d["gold"]["axis_b"], d["predicted"]["axis_a"], d["predicted"]["axis_b"]])
-
-    ws = wb.create_sheet("Public_Reference")
-    ws.append(["household", "status", "period", "total_yen", "category", "amount_yen", "source"])
-    for ref in public_reference["references"]:
-        ws.append([ref["household"], ref["status"], ref["period"], ref.get("total_yen", ""), "(total)", ref.get("total_yen", ""), ref["source"]])
-        for category, amount in sorted(ref.get("values_yen", {}).items()):
-            ws.append([ref["household"], ref["status"], ref["period"], "", category, amount, ref["source"]])
+    if verification:
+        ws.append(["checked", verification["checked"]])
+        ws.append(["matched", verification["matched"]])
+        ws.append(["display", verification["display"]])
+        ws.append(["all_matched", verification["all_matched"]])
+        ws.append(["single_total_note", verification.get("single_total_note", "")])
+        ws.append([])
+        ws.append(["mismatches", "check", "saved", "recomputed"])
+        for m in verification["mismatches"]:
+            ws.append(["", m["check"], m["saved"], m["recomputed"]])
+    else:
+        ws.append(["status", "not run"])
 
     wb.save(out_path)
     return out_path
