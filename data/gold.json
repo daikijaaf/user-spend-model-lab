@@ -1,486 +1,209 @@
 {
  "gold": [
   {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "光回線月額料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202609-003",
-   "store": "プロバイダ(口座振替)"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202609-008",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "コンビニで弁当と飲料",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202609-013",
-   "store": "コンビニ"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "レストランで夕食",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202609-018",
-   "store": "レストラン"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "居酒屋で同僚と飲食",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202609-023",
-   "store": "居酒屋"
-  },
-  {
-   "gold_axis_a": "A5",
-   "gold_axis_b": "B3",
-   "item": "ゲームアプリ課金(ガチャ)",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202609-028",
-   "store": "ゲームアプリ内"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "クリーニング(スーツ)",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202609-033",
-   "store": "クリーニング店"
-  },
-  {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "スマートフォン月額料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-002",
-   "store": "携帯キャリア(自動引落)"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-007",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "コンビニで弁当と飲料",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-012",
-   "store": "コンビニ"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "レストランで夕食",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-017",
-   "store": "レストラン"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "居酒屋で同僚と飲食",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-022",
-   "store": "居酒屋"
-  },
-  {
-   "gold_axis_a": "A5",
-   "gold_axis_b": "B3",
-   "item": "ゲームアプリ課金(ガチャ)",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-027",
-   "store": "ゲームアプリ内"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "美容室でカット",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-032",
-   "store": "美容室"
-  },
-  {
-   "gold_axis_a": "A3",
-   "gold_axis_b": "B2",
-   "item": "衣類(シャツとパンツ)",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202610-037",
-   "store": "衣料品ECサイト"
-  },
-  {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "音楽配信サブスクリプション",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202611-005",
+   "expected_form": "auto_platform",
+   "expected_item": "動画配信サブスクリプション",
+   "item": "動画配信サブスクリプション",
    "store": "アプリストア自動更新"
   },
   {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202611-010",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "パン屋で朝食パン",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202611-015",
-   "store": "パン屋"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "カフェでコーヒーとケーキ",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202611-020",
-   "store": "カフェ"
-  },
-  {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ドラッグストアで日用品",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202611-025",
-   "store": "ドラッグストア"
-  },
-  {
-   "gold_axis_a": "A7",
-   "gold_axis_b": "B2",
-   "item": "映画チケット",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202611-030",
-   "store": "映画予約サイト"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B4",
-   "item": "ガス料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P1-202611-035",
-   "store": "ガス会社(口座振替)"
-  },
-  {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "スマートフォン月額料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-003",
-   "store": "携帯キャリア(自動引落)"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-008",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "コンビニで弁当と飲料",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-013",
-   "store": "コンビニ"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "惣菜と野菜の購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-018",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ドラッグストアで日用品とおむつ",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-023",
-   "store": "ドラッグストア"
-  },
-  {
-   "gold_axis_a": "A7",
-   "gold_axis_b": "B2",
-   "item": "映画チケット",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-028",
-   "store": "映画予約サイト"
-  },
-  {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ガソリンスタンドで給油",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-033",
-   "store": "ガソリンスタンド"
-  },
-  {
-   "gold_axis_a": "A3",
-   "gold_axis_b": "B1",
-   "item": "子ども服購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202609-038",
-   "store": "衣料品店"
-  },
-  {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "光回線月額料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-004",
-   "store": "プロバイダ(口座振替)"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-009",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "コンビニで弁当と飲料",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-014",
-   "store": "コンビニ"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "惣菜と野菜の購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-019",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ドラッグストアで日用品とおむつ",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-024",
-   "store": "ドラッグストア"
-  },
-  {
-   "gold_axis_a": "A7",
-   "gold_axis_b": "B2",
-   "item": "映画チケット",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-029",
-   "store": "映画予約サイト"
-  },
-  {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ガソリンスタンドで給油",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-034",
-   "store": "ガソリンスタンド"
-  },
-  {
-   "gold_axis_a": "A3",
-   "gold_axis_b": "B1",
-   "item": "子ども服購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202610-039",
-   "store": "衣料品店"
-  },
-  {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "光回線月額料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-004",
-   "store": "プロバイダ(口座振替)"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-009",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "コンビニで弁当と飲料",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-014",
-   "store": "コンビニ"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "惣菜と野菜の購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-019",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ドラッグストアで日用品とおむつ",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-024",
-   "store": "ドラッグストア"
-  },
-  {
-   "gold_axis_a": "A7",
-   "gold_axis_b": "B2",
-   "item": "家族旅行の宿泊予約",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-029",
-   "store": "旅行予約サイト"
-  },
-  {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ガソリンスタンドで給油",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-034",
-   "store": "ガソリンスタンド"
-  },
-  {
-   "gold_axis_a": "A3",
-   "gold_axis_b": "B1",
-   "item": "子ども服購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P2-202611-039",
-   "store": "衣料品店"
-  },
-  {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "光回線月額料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202609-004",
-   "store": "プロバイダ(口座振替)"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202609-009",
-   "store": "スーパー"
-  },
-  {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "パン屋で朝食パン",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202609-014",
-   "store": "パン屋"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "カフェでお茶",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202609-019",
-   "store": "カフェ"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "病院で診察と薬",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202609-024",
-   "store": "病院と薬局"
-  },
-  {
-   "gold_axis_a": "A4",
-   "gold_axis_b": "B2",
-   "item": "電子書籍購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202609-029",
-   "store": "電子書籍ストア(ブラウザ)"
-  },
-  {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B4",
+   "expected_form": "auto_bank",
+   "expected_item": "電気料金",
    "item": "電気料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202609-034",
-   "store": "電力会社(口座振替)"
+   "store": "電力会社（口座振替）"
   },
   {
-   "gold_axis_a": "A8",
-   "gold_axis_b": "B4",
-   "item": "スマートフォン月額料金",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202610-003",
-   "store": "携帯キャリア(自動引落)"
+   "expected_form": "auto_bank",
+   "expected_item": "家賃",
+   "item": "家賃",
+   "store": "不動産会社（口座振替）"
   },
   {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "スーパーで食材購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202610-008",
-   "store": "スーパー"
+   "expected_form": "store_cash",
+   "expected_item": "米",
+   "item": "米",
+   "store": "スーパー（現金）"
   },
   {
-   "gold_axis_a": "A1",
-   "gold_axis_b": "B1",
-   "item": "惣菜と野菜の購入",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202610-013",
-   "store": "スーパー"
+   "expected_form": "ec_card",
+   "expected_item": "米",
+   "item": "米",
+   "store": "ネットスーパー（カード）"
   },
   {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "レストランで昼食",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202610-018",
-   "store": "レストラン"
+   "expected_form": "teiki_card",
+   "expected_item": "食品定期便",
+   "item": "食品定期便",
+   "store": "定期便（カード）"
   },
   {
-   "gold_axis_a": "A6",
-   "gold_axis_b": "B5",
-   "item": "病院で診察と薬",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202610-023",
-   "store": "病院と薬局"
+   "expected_form": "app_inapp",
+   "expected_item": "ゲーム内課金",
+   "item": "ゲームアプリ課金（ガチャ）",
+   "store": "ゲームアプリ内"
   },
   {
-   "gold_axis_a": "A7",
-   "gold_axis_b": "B2",
-   "item": "国内旅行の宿泊予約",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202610-028",
+   "expected_form": "ec_card",
+   "expected_item": "電子書籍（買い切り）",
+   "item": "電子書籍購入",
+   "store": "電子書籍ストア（ブラウザ）"
+  },
+  {
+   "expected_form": "face_card",
+   "expected_item": "温泉・公衆浴場",
+   "item": "日帰り温泉入浴",
+   "store": "温泉施設"
+  },
+  {
+   "expected_form": "ec_reserve",
+   "expected_item": "宿泊料",
+   "item": "家族旅行の宿泊予約",
    "store": "旅行予約サイト"
   },
   {
-   "gold_axis_a": "A2",
-   "gold_axis_b": "B1",
-   "item": "ガソリンスタンドで給油",
-   "label_source": "generator template (pre-label, not human-confirmed)",
-   "record_id": "P3-202610-033",
-   "store": "ガソリンスタンド"
+   "expected_form": "store_card",
+   "expected_item": "ギフトカード・プリペイド購入",
+   "item": "ギフトカード購入",
+   "store": "コンビニ"
+  },
+  {
+   "expected_form": "auto_card",
+   "expected_item": "携帯電話通信料",
+   "item": "スマホ料金",
+   "store": "キャリア自動更新（カード）"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "英会話月謝",
+   "item": "子ども英会話月謝",
+   "store": "英会話教室（口座振替）"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "冷蔵庫",
+   "item": "冷蔵庫購入",
+   "store": "家電量販店（カード）"
+  },
+  {
+   "expected_form": "ec_card",
+   "expected_item": "冷蔵庫",
+   "item": "冷蔵庫購入",
+   "store": "ECサイト（カード）"
+  },
+  {
+   "expected_form": "face_cash",
+   "expected_item": "理美容サービス",
+   "item": "美容室カット",
+   "store": "美容室（現金）"
+  },
+  {
+   "expected_form": "face_cash",
+   "expected_item": "外来診療",
+   "item": "病院で診察",
+   "store": "病院（現金）"
+  },
+  {
+   "expected_form": "face_qr",
+   "expected_item": "鉄道運賃",
+   "item": "電車代",
+   "store": "交通系IC（電子マネー）"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "ガソリン",
+   "item": "ガソリン給油",
+   "store": "ガソリンスタンド（カード）"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "生命保険料",
+   "item": "生命保険料",
+   "store": "保険会社（口座振替）"
+  },
+  {
+   "expected_form": "auto_card",
+   "expected_item": "スポーツジム月会費",
+   "item": "スポーツジム月会費",
+   "store": "ジム（カード自動更新）"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "新聞定期購読",
+   "item": "新聞定期購読",
+   "store": "新聞店（口座振替）"
+  },
+  {
+   "expected_form": "store_qr",
+   "expected_item": "カップ麺",
+   "item": "カップ麺",
+   "store": "コンビニ（QR決済）"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "ビール",
+   "item": "ビール",
+   "store": "スーパー（カード）"
+  },
+  {
+   "expected_form": "ec_reserve",
+   "expected_item": "映画・演劇入場料",
+   "item": "映画チケット",
+   "store": "予約サイト"
+  },
+  {
+   "expected_form": "ec_reserve",
+   "expected_item": "テーマパーク入場料",
+   "item": "テーマパーク入場券",
+   "store": "公式サイト（オンライン予約）"
+  },
+  {
+   "expected_form": "bank_year",
+   "expected_item": "大学授業料",
+   "item": "大学授業料",
+   "store": "大学（口座振替・年額）"
+  },
+  {
+   "expected_form": "auto_year",
+   "expected_item": "自動車保険",
+   "item": "自動車保険",
+   "store": "保険会社（年払い・カード）"
+  },
+  {
+   "expected_form": "auto_platform",
+   "expected_item": "クラウドストレージ",
+   "item": "クラウドストレージ",
+   "store": "自動更新（プラットフォーム）"
+  },
+  {
+   "expected_form": "face_cash",
+   "expected_item": "処方箋薬",
+   "item": "処方箋薬",
+   "store": "薬局（現金）"
+  },
+  {
+   "expected_form": "app_order",
+   "expected_item": "調理済みデリバリー食品",
+   "item": "ピザのデリバリー注文",
+   "store": "フードデリバリーアプリ"
+  },
+  {
+   "expected_form": "store_card",
+   "expected_item": "洗濯・台所洗剤",
+   "item": "洗剤まとめ買い",
+   "store": "ドラッグストア（カード）"
+  },
+  {
+   "expected_form": "store_cash",
+   "expected_item": "こづかい（使途不明）",
+   "item": "こづかい",
+   "store": "現金"
+  },
+  {
+   "expected_form": "auto_bank",
+   "expected_item": "子どもへの仕送り",
+   "item": "子どもへの仕送り",
+   "store": "銀行（口座振替）"
   }
  ],
- "note": "Gold labels are generator template labels used as pre-labels; they are not human-confirmed. See LABELING.md.",
- "synthetic": true
+ "note": "タクソノミー著者自身の期待ラベル(第三者による人の確認ではない)。詳細は data/LABELING.md。"
 }
