@@ -1,11 +1,9 @@
 {
- "axis_a_accuracy": 1.0,
- "axis_a_correct": 60,
- "axis_b_accuracy": 1.0,
- "axis_b_correct": 60,
- "both_accuracy": 1.0,
- "both_correct": 60,
  "disagreements": [],
- "gold_size": 60,
- "label_caveat": "Gold labels are generator template labels (pre-labels), not human-confirmed. Accuracy is classifier/template consistency."
+ "gold_size": 34,
+ "item_accuracy": 1.0,
+ "item_correct": 34,
+ "label_caveat": "Gold labels are the taxonomy author's own expectations, not third-party human-confirmed labels. Accuracy measures rule/definition consistency.",
+ "leaf_accuracy": 1.0,
+ "leaf_correct": 34
 }
